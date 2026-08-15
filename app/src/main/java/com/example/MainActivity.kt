@@ -492,7 +492,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF8FAFC)) {
+                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF101C2B)) {
                     JapanSimApp()
                 }
             }
@@ -557,7 +557,7 @@ fun LoadingScreen(viewModel: GameViewModel) {
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(Color(0xFF1E293B), Color(0xFFCBD5E1), Color(0xFFF8FAFC))
+                    colors = listOf(Color(0xFF3B0918), Color(0xFF8A6B53), Color(0xFF101C2B))
                 )
             ),
         contentAlignment = Alignment.Center
@@ -578,14 +578,14 @@ fun LoadingScreen(viewModel: GameViewModel) {
                     text = "JAPAN SIM 2026",
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Black,
-                    color = Color(0xFF38BDF8),
+                    color = Color(0xFFFFD700),
                     letterSpacing = 2.sp
                 )
                 Text(
                     text = "PROPRIETARY RENDER ENGINE v5.0 (AUG 2026) - HYPER-FAST ULTRA-LIGHTWEIGHT",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF475569),
+                    color = Color(0xFFCD9C74),
                     modifier = Modifier.padding(top = 4.dp, bottom = 24.dp)
                 )
 
@@ -595,15 +595,15 @@ fun LoadingScreen(viewModel: GameViewModel) {
                         .fillMaxWidth()
                         .height(8.dp)
                         .clip(CircleShape),
-                    color = Color(0xFF10B981),
-                    trackColor = Color(0xFFCBD5E1)
+                    color = Color(0xFF4CAF50),
+                    trackColor = Color(0xFF8A6B53)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
                     text = viewModel.progressMessage,
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF3B0918),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -623,7 +623,7 @@ fun MapLayer(viewModel: GameViewModel) {
             .fillMaxSize()
             .background(
                 Brush.radialGradient(
-                    colors = listOf(Color(0xFFBAE6FD), Color(0xFFE0F2FE), Color(0xFFF0F9FF)),
+                    colors = listOf(Color(0xFF101C2B), Color(0xFF1B2A47), Color(0xFF23365C)),
                     radius = 1800f
                 )
             )
@@ -678,7 +678,7 @@ fun MapLayer(viewModel: GameViewModel) {
 
                 // Optional Tactical Lat/Lon Grid Lines
                 if (viewModel.showGrid) {
-                    val gridColor = Color(0x660284C7)
+                    val gridColor = Color(0x66CD7F32)
                     val dashEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f), 0f)
                     // Latitude lines (Japan is roughly 24 to 46)
                     for (lat in 24..46 step 2) {
@@ -715,19 +715,19 @@ fun MapLayer(viewModel: GameViewModel) {
 
                 val regionColors = mapOf(
                     "Hokkaido" to Color(0xFF3B82F6),
-                    "Tohoku" to Color(0xFF10B981),
+                    "Tohoku" to Color(0xFF4CAF50),
                     "Kanto" to Color(0xFFF59E0B),
                     "Chubu" to Color(0xFF8B5CF6),
-                    "Kansai" to Color(0xFFEF4444),
+                    "Kansai" to Color(0xFFFF5722),
                     "Chugoku" to Color(0xFF06B6D4),
                     "Shikoku" to Color(0xFFF97316),
                     "Kyushu" to Color(0xFFEC4899),
-                    "City" to Color(0xFFFCD34D)
+                    "City" to Color(0xFFFFC107)
                 )
 
                 fun getPrefectureColor(id: String): Color {
                     val colors = listOf(
-                        Color(0xFFEF4444), Color(0xFF3B82F6), Color(0xFF10B981),
+                        Color(0xFFFF5722), Color(0xFF3B82F6), Color(0xFF4CAF50),
                         Color(0xFFF59E0B), Color(0xFF8B5CF6), Color(0xFF06B6D4)
                     )
                     val pid = id.toIntOrNull() ?: return Color.Gray
@@ -752,16 +752,16 @@ fun MapLayer(viewModel: GameViewModel) {
                         
                         val landColor = when (viewModel.mapFilter) {
                             MapFilter.STRATEGIC -> when {
-                                t.isControlled -> Color(0xFF10B981)
-                                isSelected -> Color(0xFF0284C7)
+                                t.isControlled -> Color(0xFF4CAF50)
+                                isSelected -> Color(0xFFFFD700)
                                 isCity -> Color(0xFFF59E0B)
-                                else -> Color(0xFFE2E8F0)
+                                else -> Color(0xFFB87333)
                             }
                             MapFilter.PREFECTURE -> {
-                                if (isCity) Color(0xFFFCD34D) else getPrefectureColor(t.id)
+                                if (isCity) Color(0xFFFFC107) else getPrefectureColor(t.id)
                             }
                             MapFilter.REGION -> {
-                                if (isCity) Color(0xFFFCD34D) else (regionColors[t.regionName] ?: Color.Gray)
+                                if (isCity) Color(0xFFFFC107) else (regionColors[t.regionName] ?: Color.Gray)
                             }
                         }
 
@@ -769,18 +769,18 @@ fun MapLayer(viewModel: GameViewModel) {
 
                         val strokeColor = when (viewModel.mapFilter) {
                             MapFilter.STRATEGIC -> when {
-                                isSelected -> Color(0xFF38BDF8)
-                                isCity -> Color(0xFFFFFFFF)
-                                else -> Color(0xFFF1F5F9)
+                                isSelected -> Color(0xFFFFD700)
+                                isCity -> Color(0xFFFDE6D5)
+                                else -> Color(0xFF5A1423)
                             }
                             MapFilter.PREFECTURE -> when {
-                                isSelected -> Color(0xFF0F172A)
-                                isCity -> Color(0xFF0F172A)
-                                else -> Color(0x60FFFFFF)
+                                isSelected -> Color(0xFFFDE6D5)
+                                isCity -> Color(0xFFFDE6D5)
+                                else -> Color(0x60FDE6D5)
                             }
                             MapFilter.REGION -> when {
-                                isSelected -> Color(0xFF0F172A)
-                                isCity -> Color(0xFF0F172A)
+                                isSelected -> Color(0xFFFDE6D5)
+                                isCity -> Color(0xFFFDE6D5)
                                 else -> landColor
                             }
                         }
@@ -804,13 +804,13 @@ fun MapLayer(viewModel: GameViewModel) {
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(bottom = 24.dp)
-                .background(Color(0xE6FFFFFF), CircleShape)
-                .border(1.dp, Color(0xFFCBD5E1), CircleShape)
+                .background(Color(0xE64A0C1A), CircleShape)
+                .border(1.dp, Color(0xFF8A6B53), CircleShape)
                 .padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = { scale = (scale / 1.35f).coerceAtLeast(0.3f) }) {
-                Text("−", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF38BDF8))
+                Text("−", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
             }
             IconButton(onClick = {
                 scale = 1.0f
@@ -820,7 +820,7 @@ fun MapLayer(viewModel: GameViewModel) {
                 Text("🎯", fontSize = 18.sp)
             }
             IconButton(onClick = { viewModel.showGrid = !viewModel.showGrid }) {
-                Text(if (viewModel.showGrid) "🌐" else "🌍", fontSize = 18.sp, color = if (viewModel.showGrid) Color(0xFF38BDF8) else Color(0xFF0F172A))
+                Text(if (viewModel.showGrid) "🌐" else "🌍", fontSize = 18.sp, color = if (viewModel.showGrid) Color(0xFFFFD700) else Color(0xFFFDE6D5))
             }
             IconButton(onClick = { 
                 viewModel.mapFilter = when (viewModel.mapFilter) {
@@ -837,7 +837,7 @@ fun MapLayer(viewModel: GameViewModel) {
                 Text(filterIcon, fontSize = 18.sp)
             }
             IconButton(onClick = { scale = (scale * 1.35f).coerceAtMost(15f) }) {
-                Text("+", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF38BDF8))
+                Text("+", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
             }
         }
     }
@@ -847,8 +847,8 @@ fun MapLayer(viewModel: GameViewModel) {
 fun HudHeader(viewModel: GameViewModel) {
     Surface(
         modifier = Modifier.fillMaxWidth()
-            .background(Color(0xE6F8FAFC)),
-        color = Color(0xE6F8FAFC),
+            .background(Color(0xE62A0815)),
+        color = Color(0xE62A0815),
         shadowElevation = 8.dp
     ) {
         Column(
@@ -867,7 +867,7 @@ fun HudHeader(viewModel: GameViewModel) {
                 ) {
                     Text(
                         text = "Day ${viewModel.day}",
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFFFDE6D5),
                         fontWeight = FontWeight.Black,
                         fontSize = 14.sp
                     )
@@ -876,7 +876,7 @@ fun HudHeader(viewModel: GameViewModel) {
                     Row(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFFF1F5F9))
+                            .background(Color(0xFF5A1423))
                             .padding(2.dp)
                     ) {
                         val speeds = listOf(0f to "⏸", 1f to "1x", 2f to "2x", 5f to "5x")
@@ -885,14 +885,14 @@ fun HudHeader(viewModel: GameViewModel) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(if (isSelected) Color(0xFF0284C7) else Color.Transparent)
+                                    .background(if (isSelected) Color(0xFFFFD700) else Color.Transparent)
                                     .clickable { viewModel.gameSpeed = sp }
                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = label,
-                                    color = if (isSelected) Color(0xFF0F172A) else Color(0xFF475569),
+                                    color = if (isSelected) Color(0xFFFDE6D5) else Color(0xFFCD9C74),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -903,8 +903,8 @@ fun HudHeader(viewModel: GameViewModel) {
 
                 // Resource Chips
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ResourceChip(label = "${viewModel.money}", color = Color(0xFF10B981), icon = "💵")
-                    ResourceChip(label = "${viewModel.power}", color = Color(0xFFEF4444), icon = "⚡")
+                    ResourceChip(label = "${viewModel.money}", color = Color(0xFF4CAF50), icon = "💵")
+                    ResourceChip(label = "${viewModel.power}", color = Color(0xFFFF5722), icon = "⚡")
                 }
             }
 
@@ -920,7 +920,7 @@ fun HudHeader(viewModel: GameViewModel) {
                     text = "JAPAN CONTROL: ${"%.1f".format(viewModel.dominationPercentage())}% (${viewModel.controlledTerritoriesCount()}/${viewModel.totalTerritoriesCount()})",
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF38BDF8)
+                    color = Color(0xFFFFD700)
                 )
             }
             Spacer(modifier = Modifier.height(2.dp))
@@ -930,8 +930,8 @@ fun HudHeader(viewModel: GameViewModel) {
                     .fillMaxWidth()
                     .height(3.dp)
                     .clip(CircleShape),
-                color = Color(0xFF10B981),
-                trackColor = Color(0xFFCBD5E1)
+                color = Color(0xFF4CAF50),
+                trackColor = Color(0xFF8A6B53)
             )
         }
     }
@@ -969,8 +969,8 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                 .fillMaxHeight()
                 .navigationBarsPadding(),
             shape = RoundedCornerShape(20.dp),
-            color = Color(0xF5FFFFFF),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCBD5E1)),
+            color = Color(0xF54A0C1A),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
             shadowElevation = 16.dp
         ) {
             Column(
@@ -986,7 +986,7 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = territory.name,
-                            color = Color(0xFF0F172A),
+                            color = Color(0xFFFDE6D5),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Black,
                             maxLines = 1,
@@ -1003,29 +1003,29 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                         onClick = onClose,
                         modifier = Modifier
                             .size(26.dp)
-                            .background(Color(0xFFF1F5F9), CircleShape)
+                            .background(Color(0xFF5A1423), CircleShape)
                     ) {
-                        Text("✕", color = Color(0xFF0F172A), fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                        Text("✕", color = Color(0xFFFDE6D5), fontWeight = FontWeight.Bold, fontSize = 10.sp)
                     }
                 }
 
                 HorizontalDivider(
-                    color = Color(0xFFCBD5E1),
+                    color = Color(0xFF8A6B53),
                     modifier = Modifier.padding(vertical = 10.dp)
                 )
 
                 // Status Badge
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (territory.isControlled) Color(0x2210B981) else Color(0x22EF4444),
+                    color = if (territory.isControlled) Color(0x224CAF50) else Color(0x22FF5722),
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (territory.isControlled) Color(0xFF10B981) else Color(0xFFEF4444)
+                        if (territory.isControlled) Color(0xFF4CAF50) else Color(0xFFFF5722)
                     )
                 ) {
                     Text(
                         text = if (territory.isControlled) "✔ CONTROLLED" else "🔒 INDEPENDENT",
-                        color = if (territory.isControlled) Color(0xFF10B981) else Color(0xFFEF4444),
+                        color = if (territory.isControlled) Color(0xFF4CAF50) else Color(0xFFFF5722),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -1035,7 +1035,7 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Stats Metrics
-                MetricRow(label = "Economic Yield", value = "+${territory.income}/d", color = Color(0xFF10B981))
+                MetricRow(label = "Economic Yield", value = "+${territory.income}/d", color = Color(0xFF4CAF50))
                 Spacer(modifier = Modifier.height(4.dp))
                 MetricRow(label = "Defense Rating", value = "${"★".repeat(territory.defenseLevel)}", color = Color(0xFFF59E0B))
 
@@ -1045,28 +1045,28 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                     val leader = territory.leader
                     Text(
                         text = "LEADER: ${leader.name}",
-                        color = Color(0xFF475569),
+                        color = Color(0xFFCD9C74),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    MetricRow(label = "Personality", value = leader.personality.name, color = Color(0xFF38BDF8))
+                    MetricRow(label = "Personality", value = leader.personality.name, color = Color(0xFFFFD700))
                     
                     // Relation Progress Bar
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Relations: ${leader.relationWithPlayer}%", color = Color(0xFFCBD5E1), fontSize = 10.sp)
+                    Text("Relations: ${leader.relationWithPlayer}%", color = Color(0xFF8A6B53), fontSize = 10.sp)
                     LinearProgressIndicator(
                         progress = { leader.relationWithPlayer / 100f },
                         modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape),
-                        color = if (leader.relationWithPlayer > 75) Color(0xFF10B981) else if (leader.relationWithPlayer < 25) Color(0xFFEF4444) else Color(0xFFF59E0B),
-                        trackColor = Color(0xFFCBD5E1)
+                        color = if (leader.relationWithPlayer > 75) Color(0xFF4CAF50) else if (leader.relationWithPlayer < 25) Color(0xFFFF5722) else Color(0xFFF59E0B),
+                        trackColor = Color(0xFF8A6B53)
                     )
                     
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    CostCard(label = "Capital", cost = "${territory.costMoney}", current = viewModel.money, color = Color(0xFF10B981))
+                    CostCard(label = "Capital", cost = "${territory.costMoney}", current = viewModel.money, color = Color(0xFF4CAF50))
                     Spacer(modifier = Modifier.height(4.dp))
-                    CostCard(label = "Military", cost = "${territory.costPower}", current = viewModel.power, color = Color(0xFFEF4444))
+                    CostCard(label = "Military", cost = "${territory.costPower}", current = viewModel.power, color = Color(0xFFFF5722))
 
                     Spacer(modifier = Modifier.weight(1f))
 
@@ -1077,8 +1077,8 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                             modifier = Modifier.weight(1f).height(44.dp),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (canAfford) Color(0xFF10B981) else Color(0xFFCBD5E1),
-                                contentColor = Color(0xFF0F172A)
+                                containerColor = if (canAfford) Color(0xFF4CAF50) else Color(0xFF8A6B53),
+                                contentColor = Color(0xFFFDE6D5)
                             ),
                             enabled = canAfford
                         ) {
@@ -1099,8 +1099,8 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                             modifier = Modifier.weight(1f).height(44.dp),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (viewModel.money >= 500) Color(0xFF0284C7) else Color(0xFFCBD5E1),
-                                contentColor = Color(0xFF0F172A)
+                                containerColor = if (viewModel.money >= 500) Color(0xFFFFD700) else Color(0xFF8A6B53),
+                                contentColor = Color(0xFFFDE6D5)
                             ),
                             enabled = viewModel.money >= 500
                         ) {
@@ -1116,8 +1116,8 @@ fun CountryPanel(territory: Territory, viewModel: GameViewModel, onClose: () -> 
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF10B981).copy(alpha = 0.1f), RoundedCornerShape(10.dp))
-                            .border(1.dp, Color(0xFF10B981).copy(alpha = 0.3f), RoundedCornerShape(10.dp))
+                            .background(Color(0xFF4CAF50).copy(alpha = 0.1f), RoundedCornerShape(10.dp))
+                            .border(1.dp, Color(0xFF4CAF50).copy(alpha = 0.3f), RoundedCornerShape(10.dp))
                             .padding(10.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -1142,7 +1142,7 @@ fun MetricRow(label: String, value: String, color: Color) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, color = Color(0xFFCBD5E1), fontSize = 13.sp)
+        Text(label, color = Color(0xFF8A6B53), fontSize = 13.sp)
         Text(value, color = color, fontWeight = FontWeight.Bold, fontSize = 14.sp)
     }
 }
@@ -1152,7 +1152,7 @@ fun CostCard(label: String, cost: String, current: Int, color: Color) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F5F9))
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF5A1423))
     ) {
         Row(
             modifier = Modifier
@@ -1161,7 +1161,7 @@ fun CostCard(label: String, cost: String, current: Int, color: Color) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(label, color = Color(0xFF475569), fontSize = 12.sp)
+            Text(label, color = Color(0xFFCD9C74), fontSize = 12.sp)
             Text(cost, color = color, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         }
     }
@@ -1170,13 +1170,13 @@ fun CostCard(label: String, cost: String, current: Int, color: Color) {
 @Composable
 fun SelectionHeader(viewModel: GameViewModel) {
     Surface(
-        modifier = Modifier.fillMaxWidth().background(Color(0xE6F8FAFC)),
-        color = Color(0xE6F8FAFC),
+        modifier = Modifier.fillMaxWidth().background(Color(0xE62A0815)),
+        color = Color(0xE62A0815),
         shadowElevation = 8.dp
     ) {
         Column(modifier = Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 12.dp)) {
-            Text("Select Your Starting Faction", color = Color(0xFF0F172A), fontWeight = FontWeight.Black, fontSize = 18.sp)
-            Text("Tap on any region to view details and begin your campaign.", color = Color(0xFF475569), fontSize = 12.sp)
+            Text("Select Your Starting Faction", color = Color(0xFFFDE6D5), fontWeight = FontWeight.Black, fontSize = 18.sp)
+            Text("Tap on any region to view details and begin your campaign.", color = Color(0xFFCD9C74), fontSize = 12.sp)
         }
     }
 }
@@ -1190,25 +1190,25 @@ fun SelectionPanel(territory: Territory, viewModel: GameViewModel, onClose: () -
         Surface(
             modifier = Modifier.width(260.dp).wrapContentHeight().heightIn(max = 500.dp).navigationBarsPadding(),
             shape = RoundedCornerShape(20.dp),
-            color = Color(0xF5FFFFFF),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCBD5E1)),
+            color = Color(0xF54A0C1A),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
             shadowElevation = 16.dp
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(territory.name, color = Color(0xFF0F172A), fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                        Text("REGION: ${territory.regionName}", color = Color(0xFF38BDF8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(territory.name, color = Color(0xFFFDE6D5), fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        Text("REGION: ${territory.regionName}", color = Color(0xFFFFD700), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
-                    IconButton(onClick = onClose, modifier = Modifier.size(26.dp).background(Color(0xFFF1F5F9), CircleShape)) {
-                        Text("✕", color = Color(0xFF0F172A), fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                    IconButton(onClick = onClose, modifier = Modifier.size(26.dp).background(Color(0xFF5A1423), CircleShape)) {
+                        Text("✕", color = Color(0xFFFDE6D5), fontWeight = FontWeight.Bold, fontSize = 10.sp)
                     }
                 }
-                HorizontalDivider(color = Color(0xFFCBD5E1), modifier = Modifier.padding(vertical = 10.dp))
+                HorizontalDivider(color = Color(0xFF8A6B53), modifier = Modifier.padding(vertical = 10.dp))
                 
-                MetricRow("Starting Capital", "5000", Color(0xFF10B981))
+                MetricRow("Starting Capital", "5000", Color(0xFF4CAF50))
                 Spacer(modifier = Modifier.height(4.dp))
-                MetricRow("Starting Power", "1000", Color(0xFFEF4444))
+                MetricRow("Starting Power", "1000", Color(0xFFFF5722))
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 
@@ -1228,7 +1228,7 @@ fun SelectionPanel(territory: Territory, viewModel: GameViewModel, onClose: () -
                     },
                     modifier = Modifier.fillMaxWidth().height(44.dp),
                     shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF38BDF8), contentColor = Color(0xFF0F172A))
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFD700), contentColor = Color(0xFFFDE6D5))
                 ) {
                     Text("PLAY AS ${territory.name.uppercase()}", fontSize = 11.sp, fontWeight = FontWeight.Black)
                 }
@@ -1251,8 +1251,8 @@ fun SideMenu(viewModel: GameViewModel) {
             ) {
                 Surface(
                     shape = RoundedCornerShape(topEnd = 16.dp, bottomEnd = 16.dp),
-                    color = Color(0xF00F172A),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                    color = Color(0xF02A0815),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
                     shadowElevation = 8.dp,
                     modifier = Modifier.width(180.dp).fillMaxHeight()
                 ) {
@@ -1263,8 +1263,8 @@ fun SideMenu(viewModel: GameViewModel) {
                             .verticalScroll(scrollState),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("DEPARTMENTS", color = Color(0xFF475569), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        HorizontalDivider(color = Color(0xFFCBD5E1))
+                        Text("DEPARTMENTS", color = Color(0xFFCD9C74), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        HorizontalDivider(color = Color(0xFF8A6B53))
                         SideMenuButton("🏛️", "Ministries") { viewModel.gameState = GameState.MINISTRIES }
                         SideMenuButton("⚔️", "Military") { viewModel.gameState = GameState.MILITARY }
                         SideMenuButton("🏗️", "Construction") { viewModel.gameState = GameState.CONSTRUCTION }
@@ -1278,8 +1278,8 @@ fun SideMenu(viewModel: GameViewModel) {
             // Toggle Button
             Surface(
                 shape = RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp),
-                color = Color(0xFFF1F5F9),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                color = Color(0xFF5A1423),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
                 modifier = Modifier
                     .height(48.dp)
                     .width(24.dp)
@@ -1288,7 +1288,7 @@ fun SideMenu(viewModel: GameViewModel) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
                         if (viewModel.isSidePanelExpanded) "◀" else "▶", 
-                        color = Color(0xFF0F172A), 
+                        color = Color(0xFFFDE6D5), 
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -1310,13 +1310,13 @@ fun SideMenuButton(icon: String, label: String, onClick: () -> Unit) {
     ) {
         Text(icon, fontSize = 18.sp)
         Spacer(modifier = Modifier.width(12.dp))
-        Text(label, color = Color(0xFF0F172A), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = Color(0xFFFDE6D5), fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 @Composable
 fun FullScreenMenu(title: String, viewModel: GameViewModel) {
-    Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF8FAFC)) {
+    Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFF101C2B)) {
         Column(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -1324,20 +1324,20 @@ fun FullScreenMenu(title: String, viewModel: GameViewModel) {
             ) {
                 IconButton(
                     onClick = { viewModel.gameState = GameState.PLAYING },
-                    modifier = Modifier.background(Color(0xFFF1F5F9), CircleShape)
+                    modifier = Modifier.background(Color(0xFF5A1423), CircleShape)
                 ) {
-                    Text("←", color = Color(0xFF0F172A), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("←", color = Color(0xFFFDE6D5), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.width(16.dp))
-                Text(title, color = Color(0xFF0F172A), fontSize = 24.sp, fontWeight = FontWeight.Black)
+                Text(title, color = Color(0xFFFDE6D5), fontSize = 24.sp, fontWeight = FontWeight.Black)
             }
             
-            HorizontalDivider(color = Color(0xFFCBD5E1))
+            HorizontalDivider(color = Color(0xFF8A6B53))
             
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     text = "$title Management\n(Strategic overview currently active in main command)",
-                    color = Color(0xFF475569),
+                    color = Color(0xFFCD9C74),
                     fontSize = 14.sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
