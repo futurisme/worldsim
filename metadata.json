@@ -1,0 +1,6 @@
+{
+  "name": "Japan Shogunate - CARIEARSA",
+  "description": "Progress from an ordinary citizen to total domination of Japan in this grand strategy simulation game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
