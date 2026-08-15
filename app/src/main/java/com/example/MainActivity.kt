@@ -13,6 +13,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -102,6 +104,7 @@ class GameViewModel : ViewModel() {
     var mapFilter by mutableStateOf(MapFilter.STRATEGIC)
     var gameState by mutableStateOf(GameState.SELECTION)
     var isSidePanelExpanded by mutableStateOf(false)
+    var isBottomBarExpanded by mutableStateOf(true)
     var homeTerritory by mutableStateOf<Territory?>(null)
 
     var territories = mutableStateListOf<Territory>()
@@ -618,6 +621,9 @@ fun MapLayer(viewModel: GameViewModel) {
     var offsetX by remember { mutableFloatStateOf(0f) }
     var offsetY by remember { mutableFloatStateOf(0f) }
 
+        val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val view = androidx.compose.ui.platform.LocalView.current
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -663,6 +669,11 @@ fun MapLayer(viewModel: GameViewModel) {
                         val clicked = viewModel.territories.findLast { 
                             it.bounds.contains(Offset(mapX, mapY)) &&
                             it.clickRegion.contains(mapX.toInt(), mapY.toInt()) 
+                        }
+                        
+                        if (clicked != null && clicked != viewModel.selectedTerritory) {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
                         }
                         
                         viewModel.selectedTerritory = clicked
@@ -798,46 +809,100 @@ fun MapLayer(viewModel: GameViewModel) {
             }
         }
 
-        // Compact Pill-Shaped Map Navigation Controls (Bottom Center)
-        Row(
+        // Collapsible Bottom Navigation Bar
+        Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 24.dp)
-                .background(Color(0xE64A0C1A), CircleShape)
-                .border(1.dp, Color(0xFF8A6B53), CircleShape)
-                .padding(horizontal = 4.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            IconButton(onClick = { scale = (scale / 1.35f).coerceAtLeast(0.3f) }) {
-                Text("−", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
-            }
-            IconButton(onClick = {
-                scale = 1.0f
-                offsetX = 0f
-                offsetY = 0f
-            }) {
-                Text("🎯", fontSize = 18.sp)
-            }
-            IconButton(onClick = { viewModel.showGrid = !viewModel.showGrid }) {
-                Text(if (viewModel.showGrid) "🌐" else "🌍", fontSize = 18.sp, color = if (viewModel.showGrid) Color(0xFFFFD700) else Color(0xFFFDE6D5))
-            }
-            IconButton(onClick = { 
-                viewModel.mapFilter = when (viewModel.mapFilter) {
-                    MapFilter.STRATEGIC -> MapFilter.PREFECTURE
-                    MapFilter.PREFECTURE -> MapFilter.REGION
-                    MapFilter.REGION -> MapFilter.STRATEGIC
+            Surface(
+                shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
+                color = Color(0xFF5A1423),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
+                modifier = Modifier
+                    .width(48.dp)
+                    .height(24.dp)
+                    .clickable { 
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                        viewModel.isBottomBarExpanded = !viewModel.isBottomBarExpanded 
+                    }
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        if (viewModel.isBottomBarExpanded) "▼" else "▲", 
+                        color = Color(0xFFFDE6D5), 
+                        fontSize = 12.sp
+                    )
                 }
-            }) {
-                val filterIcon = when (viewModel.mapFilter) {
-                    MapFilter.STRATEGIC -> "⚔️"
-                    MapFilter.PREFECTURE -> "🗺️"
-                    MapFilter.REGION -> "🧩"
-                }
-                Text(filterIcon, fontSize = 18.sp)
             }
-            IconButton(onClick = { scale = (scale * 1.35f).coerceAtMost(15f) }) {
-                Text("+", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
+
+            AnimatedVisibility(
+                visible = viewModel.isBottomBarExpanded,
+                enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+            ) {
+                Surface(
+                    color = Color(0xF02A0815),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8A6B53)),
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                            scale = (scale / 1.35f).coerceAtLeast(0.3f) 
+                        }) {
+                            Text("−", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
+                        }
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                            scale = 1.0f
+                            offsetX = 0f
+                            offsetY = 0f
+                        }) {
+                            Text("🎯", fontSize = 18.sp)
+                        }
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                            viewModel.showGrid = !viewModel.showGrid 
+                        }) {
+                            Text(if (viewModel.showGrid) "🌐" else "🌍", fontSize = 18.sp, color = if (viewModel.showGrid) Color(0xFFFFD700) else Color(0xFFFDE6D5))
+                        }
+                        IconButton(onClick = { 
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                            viewModel.mapFilter = when (viewModel.mapFilter) {
+                                MapFilter.STRATEGIC -> MapFilter.PREFECTURE
+                                MapFilter.PREFECTURE -> MapFilter.REGION
+                                MapFilter.REGION -> MapFilter.STRATEGIC
+                            }
+                        }) {
+                            val filterIcon = when (viewModel.mapFilter) {
+                                MapFilter.STRATEGIC -> "⚔️"
+                                MapFilter.PREFECTURE -> "🗺️"
+                                MapFilter.REGION -> "🧩"
+                            }
+                            Text(filterIcon, fontSize = 18.sp)
+                        }
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                            scale = (scale * 1.35f).coerceAtMost(15f) 
+                        }) {
+                            Text("+", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
+                        }
+                    }
+                }
             }
         }
     }
@@ -845,6 +910,8 @@ fun MapLayer(viewModel: GameViewModel) {
 
 @Composable
 fun HudHeader(viewModel: GameViewModel) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val view = androidx.compose.ui.platform.LocalView.current
     Surface(
         modifier = Modifier.fillMaxWidth()
             .background(Color(0xE62A0815)),
@@ -854,7 +921,7 @@ fun HudHeader(viewModel: GameViewModel) {
         Column(
             modifier = Modifier
                 .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 6.dp)
+                .padding(horizontal = 12.dp, vertical = 2.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -886,7 +953,11 @@ fun HudHeader(viewModel: GameViewModel) {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
                                     .background(if (isSelected) Color(0xFFFFD700) else Color.Transparent)
-                                    .clickable { viewModel.gameSpeed = sp }
+                                    .clickable { 
+                                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                                    view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                                    viewModel.gameSpeed = sp 
+                                }
                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -1240,7 +1311,7 @@ fun SelectionPanel(territory: Territory, viewModel: GameViewModel, onClose: () -
 @Composable
 fun SideMenu(viewModel: GameViewModel) {
     Box(
-        modifier = Modifier.fillMaxHeight().padding(top = 90.dp, bottom = 90.dp),
+        modifier = Modifier.fillMaxHeight().padding(top = 60.dp, bottom = 40.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1263,8 +1334,7 @@ fun SideMenu(viewModel: GameViewModel) {
                             .verticalScroll(scrollState),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("DEPARTMENTS", color = Color(0xFFCD9C74), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        HorizontalDivider(color = Color(0xFF8A6B53))
+                        
                         SideMenuButton("🏛️", "Ministries") { viewModel.gameState = GameState.MINISTRIES }
                         SideMenuButton("⚔️", "Military") { viewModel.gameState = GameState.MILITARY }
                         SideMenuButton("🏗️", "Construction") { viewModel.gameState = GameState.CONSTRUCTION }
@@ -1276,6 +1346,8 @@ fun SideMenu(viewModel: GameViewModel) {
             }
             
             // Toggle Button
+            val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+            val view = androidx.compose.ui.platform.LocalView.current
             Surface(
                 shape = RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp),
                 color = Color(0xFF5A1423),
@@ -1283,7 +1355,11 @@ fun SideMenu(viewModel: GameViewModel) {
                 modifier = Modifier
                     .height(48.dp)
                     .width(24.dp)
-                    .clickable { viewModel.isSidePanelExpanded = !viewModel.isSidePanelExpanded }
+                    .clickable { 
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                        viewModel.isSidePanelExpanded = !viewModel.isSidePanelExpanded 
+                    }
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
@@ -1300,17 +1376,26 @@ fun SideMenu(viewModel: GameViewModel) {
 
 @Composable
 fun SideMenuButton(icon: String, label: String, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .clickable { onClick() }
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(icon, fontSize = 18.sp)
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(label, color = Color(0xFFFDE6D5), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { 
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                    view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                    onClick() 
+                }
+                .padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(icon, fontSize = 18.sp)
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(label, color = Color(0xFFFDE6D5), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+        HorizontalDivider(color = Color(0xFF8A6B53), thickness = 0.5.dp)
     }
 }
 
